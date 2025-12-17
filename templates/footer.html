@@ -1,0 +1,36 @@
+<footer class="footer">
+  <div class="container-fluid">
+    <div class="level">
+      <div class="level-left">
+        <div class="level-item">
+          © 2025, <a href="https://geosas.fr"></a>
+        </div>
+        <div class="level-item">
+          <a href=https://github.com/{{config.GITHUB_PROJET}} style="height: 20px">GéoSAS
+            <img src="https://img.shields.io/github/v/release/{{config.GITHUB_PROJET}}?color=%23999">
+          </a>
+        </div>
+      </div>
+      <div class="level-right">
+        <div class="level-item">
+          <div class="logo">
+            <a href="https://geosas.fr"><img src="static/img/logo.png" alt="GeoSAS.fr"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+<!-- gestion uid -->
+{% if config.AUTH_MODE == "georchestra" %}
+<script type="text/javascript" src="static/js/uid.js"></script>
+{% else %}
+<script>
+  let uid = 'test'
+</script>
+{% endif %}
+
+</body>
+
+</html>

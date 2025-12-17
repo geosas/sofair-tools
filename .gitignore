@@ -1,0 +1,13 @@
+# Ignorer les fichiers sensible :
+config.py
+
+# Ignorer tout le contenu des dossiers :
+data/*
+
+# Ignorer tous les dossiers :
+env-python/
+__pycache__/
+routes/__pycache__/
+processes/__pycache__/
+processes/scripts/__pycache__/
+utils/__pycache__/

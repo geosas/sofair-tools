@@ -1,0 +1,279 @@
+{% include "header.html" %}
+
+  <section class="section is-title-bar">
+    <div class="level">
+      <div class="level-left">
+        <div class="level-item">
+          <ul>
+            <li>Admin</li>
+            <li>Création d'une instance SensorThings</li>
+          </ul>
+        </div>
+      </div>
+      <div class="level-right">
+        <div class="level-item">
+          <div class="buttons is-right">
+            <a href="https://github.com/geosas/sofair/" target="_blank" class="button is-primary">
+              <span class="icon"><i class="mdi mdi-github-circle"></i></span>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="tabs is-centered is-boxed">
+    <ul>
+      <li class="is-active" data-target="creation">
+        <a>
+          <span class="icon is-small"><i class="fas fa-image" aria-hidden="true"></i></span>
+          <span>Création</span>
+        </a>
+      </li>
+      <li data-target="declaration">
+        <a>
+          <span class="icon is-small"><i class="fas fa-music" aria-hidden="true"></i></span>
+          <span>Déclaration</span>
+        </a>
+      </li>
+      <li data-target="delete">
+        <a>
+          <span class="icon is-small"><i class="fas fa-film" aria-hidden="true"></i></span>
+          <span>Suppression</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <div class="px2" id="tab-content">
+    <div id="creation">
+      <section class="hero is-hero-bar">
+        <div class="hero-body">
+          <p class="title">
+            Création
+          </p>
+          <p class="subtitle">
+            Ici pous pouvez créer un service SensorThings. Pour l'instant, seule la création d'un service FROST est opérationnel.
+          </p>
+        </div>
+      </section>
+      <section class="section is-main-section">
+        <div class="card">
+          <header class="card-header">
+            <p class="card-header-title">
+              <span class="icon"><i class="mdi mdi-ballot"></i></span>
+              Création
+            </p>
+          </header>
+          <div class="card-content">
+              <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                  <label class="label">Créateur</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <p class="control is-expanded has-icons-left">
+                      <input id="STAAuthor" class="input" type="text" placeholder="Name">
+                      <span class="icon is-small is-left"><i class="mdi mdi-account"></i></span>
+                    </p>
+                  </div>
+                  <div class="field">
+                    <p class="control is-expanded has-icons-left has-icons-right">
+                      <input id="STAEmail" class="input is-success" type="email" placeholder="Email" >
+                      <span class="icon is-small is-left"><i class="mdi mdi-mail"></i></span>
+                      <span class="icon is-small is-right"><i class="mdi mdi-check"></i></span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                  <label class="label">Service SensorThings</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="control">
+                      <div class="select is-fullwidth">
+                        <select id="APIService" onChange='APIServiceChange();'>
+                          {% for i in baseAPIServices: %}
+                          <option value="{{i}}">{{i.name}}</option>
+                          {% endfor %}
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field is-horizontal">
+                <div class="field-label is-normal">
+            <label id="APIServiceUrl" class="label">{{baseAPIServices[0].url}}</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="control">
+                      <input id="STACreationName" class="input is-danger" type="text" placeholder="exemple : agrhys">
+                    </div>
+                    <p class="help is-danger">
+                      identifiant du service, pas d'espace, pas accent, pas de majuscule !
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                  <label class="label">Titre</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="control">
+                      <textarea id="STACreationTitle" class="input" type="text" placeholder="Exemple : Observatoire de Recherche en Environnement AgrHyS"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                  <label class="label">Résumé</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="control">
+                      <textarea id="STAAbstract" class="textarea" placeholder=""></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <hr>
+              <div class="field is-horizontal">
+                <div class="field-label">
+                  <!-- Left empty for spacing -->
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="field is-grouped">
+                      <div class="control">
+                        <button id="createInstanceButton" class="button is-primary" onclick="createInstance()">
+                          <span>Créer</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="is-hidden" id="declaration">
+      <section class="hero is-hero-bar">
+        <div class="hero-body">
+          <p class="title">
+            Déclaration
+          </p>
+          <p class="subtitle">
+            Ici pous pouvez déclarer dans SO FAIR un service SensorThings existant.
+          </p>
+        </div>
+      </section>
+      <section class="section is-main-section">
+        <div class="card">
+          <header class="card-header">
+            <p class="card-header-title">
+              <span class="icon"><i class="mdi mdi-ballot"></i></span>
+              Déclaration
+            </p>
+          </header>
+          <div class="card-content">
+              <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                  <label class="label">Créateur</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <p class="control is-expanded has-icons-left">
+                      <input id="STARegisterAuthor" class="input" type="text" placeholder="Name">
+                      <span class="icon is-small is-left"><i class="mdi mdi-account"></i></span>
+                    </p>
+                  </div>
+                  <div class="field">
+                    <p class="control is-expanded has-icons-left has-icons-right">
+                      <input id="STARegisterEmail" class="input is-success" type="email" placeholder="Email" >
+                      <span class="icon is-small is-left"><i class="mdi mdi-mail"></i></span>
+                      <span class="icon is-small is-right"><i class="mdi mdi-check"></i></span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                  <label class="label">Nom</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="control">
+                      <input id="STARegisterName" class="input is-danger" type="text" placeholder="exemple : agrhys">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                  <label class="label">URL</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="control">
+                      <input id="STARegisterUrl" class="input is-danger" type="text" placeholder="exemple : https://airquality-frost.k8s.ilt-dmz.iosb.fraunhofer.de/v1.1/">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                  <label class="label">Titre</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="control">
+                      <textarea id="STARegisterTitle" class="input" type="text" placeholder="Exemple : Observatoire de Recherche en Environnement AgrHyS"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                  <label class="label">Résumé</label>
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="control">
+                      <textarea id="STARegisterAbstract" class="textarea" placeholder=""></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <hr>
+              <div class="field is-horizontal">
+                <div class="field-label">
+                  <!-- Left empty for spacing -->
+                </div>
+                <div class="field-body">
+                  <div class="field">
+                    <div class="field is-grouped">
+                      <div class="control">
+                        <button id="STARegisterButton" class="button is-primary" onclick="registerInstance()">
+                          <span>Déclarer</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script type="text/javascript" src="static/js/configure-instance.js"></script>
+  <script type="text/javascript" src="static/js/createInstance.js"></script>
+  <script type="text/javascript" src="static/js/requeteAsync.js"></script>
+{% include "footer.html" %}

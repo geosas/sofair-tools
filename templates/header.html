@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" class="has-aside-left has-aside-mobile-transition has-navbar-fixed-top has-aside-expanded">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="static/img/favicon.ico">
+  <title>Sofair-tools</title>
+
+  <!-- Bulma is included -->
+  <!--link rel="stylesheet" href="static/css/main.min.css"-->
+  <link rel="stylesheet" href="static/css/main.min.css" />
+
+  <!-- Fonts -->
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+
+  <div id="app">
+    {% if config.AUTH_MODE == "georchestra" %}
+    <nav id="navbar-main" class="navbar is-fixed-top">
+      <iframe id="georchestraHeader" src="https://geosas.fr/header/?active={{config.PAGE_NAME}}" height="30px"
+        width="100%"></iframe>
+    </nav>
+    {% endif %}
+    <aside class="aside is-placed-left is-expanded">
+      <div class="aside-tools">
+        <div class="aside-tools-label">
+          <span><b>Admin</b> So FAIR</span>
+        </div>
+      </div>
+      <div class="menu is-menu-main">
+        <p class="menu-label">General</p>
+        <ul class="menu-list">
+          <li>
+            <a href="{{ url_for('public.index') }}" class="is-active router-link-active has-icon">
+              <span class="icon"><i class="mdi mdi-desktop-mac"></i></span>
+              <span class="menu-item-label">Accueil</span>
+            </a>
+          </li>
+        </ul>
+        <p class="menu-label">Outils</p>
+        <ul class="menu-list">
+          <li>
+            <a href="create-instance" class="has-icon">
+              <span class="icon"><i class="mdi mdi-creation"></i></span>
+              <span class="menu-item-label">Création</span>
+            </a>
+          </li>
+          <li>
+            <a href="configure-instance" class="has-icon">
+              <span class="icon"><i class="mdi mdi-square-edit-outline"></i></span>
+              <span class="menu-item-label">Configuration</span>
+            </a>
+          </li>
+          <li>
+            <a href="upload-data" class="has-icon">
+              <span class="icon"><i class="mdi mdi-upload"></i></span>
+              <span class="menu-item-label">Données</span>
+            </a>
+          </li>
+          <li>
+            <a href="create-metadata-and-layer" class="has-icon">
+              <span class="icon"><i class="mdi mdi-table"></i></span>
+              <span class="menu-item-label">I.D.G.</span>
+            </a>
+          </li>
+          <li>
+            <a href="create-viewer" class="has-icon">
+              <span class="icon"><i class="mdi mdi-table"></i></span>
+              <span class="menu-item-label">Viewers</span>
+            </a>
+          </li>
+        </ul>
+        <p class="menu-label">A propos</p>
+        <ul class="menu-list">
+          <li>
+            <a href="https://github.com/{{GITHUB_PROJET}}" target="_blank" class="has-icon">
+              <span class="icon"><i class="mdi mdi-github-circle"></i></span>
+              <span class="menu-item-label">GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.ogc.org/standard/sensorthings/" target="_blank" class="has-icon">
+              <span class="icon"><i class="mdi mdi-help-circle"></i></span>
+              <span class="menu-item-label">OGC SensorThings API</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
