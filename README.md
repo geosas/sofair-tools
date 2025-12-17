@@ -1,7 +1,7 @@
 # SOFAIR tools - Sensor Observations to FAIR data
 
-![SOFAIR logo](static/img/sofair-service.png)
-![Geosas logo](static/img/logo.png)
+<img src="static/img/sofair-logo.png" alt="SOFAIR logo" style="width:400px;"/>
+
 
 The SOFAIR project is an interoperable middleware designed to promote and develop the OGC SensorThings standard.  It takes the form of an OGC API-compliant service integrating various functions to simplify, automate and guide the FAIRisation of temporal data. The processes are :
 * Creation of a new SensorThings instance,
